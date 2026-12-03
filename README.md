@@ -109,7 +109,7 @@ Telegram Bot token 和后台管理密钥只配置在作者部署的 Cloudflare W
 ./scripts/dev-web.sh
 ```
 
-** windows **
+**windows**
 ```bash
 python -m pip install -e ".[web]"
 
