@@ -109,6 +109,19 @@ Telegram Bot token 和后台管理密钥只配置在作者部署的 Cloudflare W
 ./scripts/dev-web.sh
 ```
 
+** windows **
+```bash
+python -m pip install -e ".[web]"
+
+cd web/frontend
+npm ci
+npm run build
+
+cd ../..
+python -m uvicorn web.backend.main:app --host 127.0.0.1 --port 8080
+
+```
+
 说明：
 - 生产脚本只会在 Python Web 依赖缺失、前端依赖缺失/过期、或前端构建产物过期时才执行对应步骤。
 - 如果前端构建产物已经可直接提供服务，生产脚本不会为了启动而额外要求 `node` / `npm` 或补装前端依赖。
